@@ -217,3 +217,105 @@ textarea { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: rgba(244, 240, 230, 0.18); }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* === Editor overlay ====================================================== */
+.editor {
+  position: fixed;
+  inset: 0;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+.editor[hidden] { display: none; }
+
+.editor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #0E1A2E;
+  border-bottom: 1px solid rgba(244, 240, 230, 0.08);
+  gap: 16px;
+  flex: 0 0 auto;
+}
+.editor-bar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.editor-bar-right { display: flex; gap: 8px; }
+.editor-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: rgba(216, 90, 48, 0.12);
+  padding: 5px 10px;
+  flex: 0 0 auto;
+}
+.editor-filename {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-ghost-dark {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid rgba(244, 240, 230, 0.15);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 0;
+  cursor: pointer;
+}
+.btn-ghost-dark:hover { background: rgba(244, 240, 230, 0.08); }
+.btn-ghost-dark:disabled { opacity: 0.4; cursor: not-allowed; }
+.editor-sep {
+  width: 1px;
+  height: 24px;
+  background: rgba(244, 240, 230, 0.12);
+  margin: 0 4px;
+}
+
+.editor-stage {
+  flex: 1 1 auto;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--navy);
+}
+#ed-canvas {
+  background: #1a2a4a;
+  cursor: crosshair;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+.editor-foot {
+  flex: 0 0 auto;
+  padding: 10px 20px;
+  background: #0E1A2E;
+  border-top: 1px solid rgba(244, 240, 230, 0.08);
+  text-align: center;
+}
+.editor-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.editor-hint kbd {
+  background: rgba(244, 240, 230, 0.1);
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--paper);
+}

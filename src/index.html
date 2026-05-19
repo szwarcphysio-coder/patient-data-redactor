@@ -18,8 +18,8 @@
 
     <main class="shell">
       <section class="panel">
-        <h2 class="panel-title">Folder z plikami PDF</h2>
-        <p class="panel-hint">Aplikacja przetworzy wszystkie pliki <code>.pdf</code> w wybranym folderze. Pliki <code>_redacted.pdf</code> są pomijane.</p>
+        <h2 class="panel-title">Folder z plikami</h2>
+        <p class="panel-hint">PDF-y i pliki DICOM (RTG, MRI, CT, USG) są redagowane automatycznie. Obrazy (<code>.jpg</code>, <code>.png</code>, <code>.heic</code>) otwierają się w edytorze do ręcznej redakcji. Pliki trafiają do podfolderu <code>redacted/</code>.</p>
         <div class="picker">
           <input id="folder" type="text" placeholder="Nie wybrano folderu" readonly />
           <button id="pick" class="btn btn-secondary" type="button">Wybierz</button>
@@ -55,5 +55,31 @@
         <div id="log" class="log"></div>
       </section>
     </main>
+
+    <div id="editor" class="editor" hidden>
+      <header class="editor-bar">
+        <div class="editor-bar-left">
+          <span class="editor-counter" id="ed-counter">obraz 1 z 1</span>
+          <span class="editor-filename" id="ed-filename"></span>
+        </div>
+        <div class="editor-bar-right">
+          <button id="ed-rot-left" class="btn btn-ghost-dark" type="button" title="Obróć w lewo (⌘[)">↺ 90°</button>
+          <button id="ed-rot-right" class="btn btn-ghost-dark" type="button" title="Obróć w prawo (⌘])">↻ 90°</button>
+          <span class="editor-sep"></span>
+          <button id="ed-undo" class="btn btn-ghost-dark" type="button" title="Cmd+Z">Cofnij</button>
+          <button id="ed-skip" class="btn btn-ghost-dark" type="button">Pomiń</button>
+          <button id="ed-save" class="btn btn-primary" type="button">
+            <span>Zapisz i dalej</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </header>
+      <div class="editor-stage" id="ed-stage">
+        <canvas id="ed-canvas"></canvas>
+      </div>
+      <footer class="editor-foot">
+        <span class="editor-hint">Przeciągnij myszą żeby zaznaczyć obszar · <kbd>⌘Z</kbd> cofnij · <kbd>⌘[</kbd> / <kbd>⌘]</kbd> obróć · <kbd>Esc</kbd> pomiń · <kbd>⌘↵</kbd> zapisz</span>
+      </footer>
+    </div>
   </body>
 </html>

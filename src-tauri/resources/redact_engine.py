@@ -70,8 +70,12 @@ def main():
         emit({"type": "done"})
         return
 
+    redacted_dir = folder / "redacted"
+    if not preview:
+        redacted_dir.mkdir(exist_ok=True)
+
     for src in files:
-        dst = src.parent / f"{src.stem}_redacted.pdf"
+        dst = redacted_dir / f"{src.stem}_redacted.pdf"
         try:
             hits = redact_pdf(src, dst, patterns, preview)
             summary = {cat: {"count": len(vals), "samples": list(dict.fromkeys(vals))[:3]}
