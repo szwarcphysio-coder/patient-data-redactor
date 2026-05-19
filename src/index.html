@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redakcja PDF — Szwarc Physio</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Redakcja PDF</span>
+      </div>
+      <span class="brand-domain">szwarc.physio</span>
+    </header>
+
+    <main class="shell">
+      <section class="panel">
+        <h2 class="panel-title">Folder z plikami PDF</h2>
+        <p class="panel-hint">Aplikacja przetworzy wszystkie pliki <code>.pdf</code> w wybranym folderze. Pliki <code>_redacted.pdf</code> są pomijane.</p>
+        <div class="picker">
+          <input id="folder" type="text" placeholder="Nie wybrano folderu" readonly />
+          <button id="pick" class="btn btn-secondary" type="button">Wybierz</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Dodatkowe frazy</h2>
+        <p class="panel-hint">Po jednej w linii. Wzorce stałe (PESEL, NIP, telefon, e-mail, kod pocztowy) działają automatycznie.</p>
+        <textarea id="phrases" rows="4" placeholder="Jan Kowalski&#10;ul. Polna 12&#10;MRN-2024-118"></textarea>
+      </section>
+
+      <section class="panel panel-actions">
+        <label class="check">
+          <input id="preview" type="checkbox" checked />
+          <span class="check-box"></span>
+          <span class="check-label">Tylko podgląd (nie zapisuj pliku)</span>
+        </label>
+        <div class="actions">
+          <button id="clear" class="btn btn-ghost" type="button">Wyczyść log</button>
+          <button id="run" class="btn btn-primary" type="button">
+            <span>Uruchom</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel panel-log">
+        <div class="log-head">
+          <h2 class="panel-title">Log</h2>
+          <span id="status-pill" class="status-pill">gotowy</span>
+        </div>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+  </body>
+</html>

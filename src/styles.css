@@ -1,0 +1,219 @@
+:root {
+  --navy: #14233D;
+  --navy-soft: #2A3B5E;
+  --ink-soft: #4A5878;
+  --orange: #D85A30;
+  --orange-deep: #B8421C;
+  --paper: #F4F0E6;
+  --paper-dark: #ECE6D6;
+  --white-clean: #FAFAF7;
+  --rule: rgba(20, 35, 61, 0.12);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--navy);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+
+/* === Topbar ============================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: var(--navy);
+  color: var(--paper);
+  border-bottom: 0;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 14px; height: 14px;
+  background: var(--orange);
+  display: inline-block;
+}
+.brand-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.brand-domain {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+/* === Shell =============================================================== */
+.shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: transparent;
+  padding: 0 0 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.panel:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.panel-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  font-weight: 600;
+  margin: 0 0 8px 0;
+}
+
+.panel-hint {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.panel-hint code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--paper-dark);
+  padding: 1px 6px;
+}
+
+/* === Inputs ============================================================== */
+input[type="text"], textarea {
+  width: 100%;
+  background: var(--white-clean);
+  border: 1px solid var(--rule);
+  padding: 10px 12px;
+  color: var(--navy);
+  outline: none;
+  border-radius: 0;
+  resize: vertical;
+  font-family: var(--font-sans);
+}
+input[type="text"]:focus, textarea:focus {
+  border-color: var(--orange);
+}
+input[readonly] { color: var(--ink-soft); }
+textarea { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; }
+
+.picker { display: flex; gap: 10px; }
+.picker input { flex: 1; }
+
+/* === Buttons ============================================================= */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.btn-primary { background: var(--orange); color: var(--paper); }
+.btn-primary:hover { background: var(--orange-deep); }
+.btn-primary:disabled { background: var(--ink-soft); cursor: not-allowed; }
+.btn-primary .arrow { font-family: var(--font-sans); font-weight: 400; }
+
+.btn-secondary { background: var(--navy); color: var(--paper); }
+.btn-secondary:hover { background: var(--navy-soft); }
+
+.btn-ghost { background: transparent; color: var(--navy); border: 1px solid var(--rule); }
+.btn-ghost:hover { background: var(--paper-dark); }
+
+/* === Actions row ========================================================= */
+.panel-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.actions { display: flex; gap: 10px; }
+
+/* === Checkbox ============================================================ */
+.check {
+  display: inline-flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.check input { position: absolute; opacity: 0; pointer-events: none; }
+.check-box {
+  width: 16px; height: 16px;
+  border: 1px solid var(--navy);
+  background: var(--white-clean);
+  position: relative;
+  flex: 0 0 16px;
+}
+.check input:checked + .check-box::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--orange);
+}
+.check-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+/* === Log ================================================================= */
+.log-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.log-head .panel-title { margin: 0; }
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  background: var(--paper-dark);
+}
+.status-pill[data-state="running"] { color: var(--paper); background: var(--orange); }
+.status-pill[data-state="done"] { color: var(--paper); background: var(--navy); }
+.status-pill[data-state="error"] { color: var(--paper); background: var(--orange-deep); }
+
+.log {
+  background: var(--navy);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 14px 16px;
+  height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+.log .row { display: block; }
+.log .row.head { color: var(--orange); }
+.log .row.muted { color: var(--ink-soft); }
+.log .row.error { color: #F08F70; }
+.log .row.ok { color: var(--paper); }
+.log .row .name { color: var(--white-clean); }
+.log .row .meta { color: var(--ink-soft); }
+
+/* scrollbars subtle */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(244, 240, 230, 0.18); }
+::-webkit-scrollbar-track { background: transparent; }
