@@ -1,6 +1,6 @@
 [package]
 name = "redakcja-pdf"
-version = "0.2.0"
+version = "0.3.0"
 description = "Lokalna redakcja PDF — Szwarc Physio"
 authors = ["Szwarc Physio"]
 edition = "2021"

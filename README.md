@@ -8,19 +8,33 @@ Built for physiotherapy practice, but works on any document containing Polish pe
 
 Three pipelines, one app, one folder pick. Output goes to a `redacted/` subfolder next to your originals.
 
-### 1. PDFs — automatic, deterministic
+### 1. PDFs — automatic, deterministic + smart heuristics
 
 Scans every `.pdf` and produces `redacted/<name>_redacted.pdf` with sensitive content **physically removed** from the PDF content stream (not just covered with a black box).
 
-Built-in patterns:
+Built-in deterministic patterns:
 
 - **PESEL** (Polish national ID)
 - **NIP** (tax ID)
 - **Polish phone numbers** (`+48` optional)
 - **Email addresses**
 - **Polish postal codes** (`XX-XXX`)
+- **Addresses** with street prefix (`ul. Polna 12`, `al. Niepodległości 100/3`)
 
-Plus a free-form field for custom phrases (names, addresses, MRN numbers, etc.) — one phrase per line.
+Three-phase smart detection for harder targets:
+
+- **Phase A — inline regex**: name after a keyword in one line (`Pacjent: Jan Kowalski`, `Imię i nazwisko: Anna Nowak`); date of birth with keyword (`ur. 1985-01-15`, `Data urodzenia: 19/12/1995`). Clinical dates (`Data badania:`, `Wykonano:`, `Wystawiono:`) are **not** matched — they're preserved.
+- **Phase B — layout-aware**: for tabular forms (Medicover, NFZ, lab results) where labels and values sit in separate columns. Uses word coordinates from PyMuPDF, then greedy assignment label↔value with Manhattan distance. Other date labels ("Data wydruku", "Data pobrania") globally compete so the date of birth gets matched to its own label.
+- **Phase C — standalone surname in header**: top of page (y < 150 pt), Polish strong surname suffix (`-ski`, `-cki`, `-wski`, `-wicz`, `-szczak`, `-szewski`, `-ński`), paired with a first-name candidate in the same line. Catches "Moszczyński Cezary" as a document title without any label.
+
+False-positive guards:
+
+- Surname candidates **must** have a Polish suffix from the strong list
+- Min 4 chars
+- Blacklist of ~60 medical lab terms (`Cholesterol`, `Lipidogram`, `HDL`, `BIOCHEMIA`, etc.), instytucji (`Medicover`, `CM`, `NFZ`) and top-30 Polish cities
+- Permutation: when "A B" is detected, "B A" is also added (handles "Nazwisko Imię" vs "Imię Nazwisko")
+
+Plus a free-form **Frazy** field for anything the heuristics miss (names without surname suffix, internal MRN, custom labels) — one phrase per line.
 
 ### 2. DICOM (RTG, MRI, CT, USG) — automatic metadata redaction
 
